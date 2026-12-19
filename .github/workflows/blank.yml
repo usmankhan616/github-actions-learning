@@ -9,10 +9,13 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
-  workflow_dispatch: null
-
-  
-
+  workflow_dispatch:
+    inputs:
+      name:
+        description: 'Name to print in the workflow'
+        required: true
+        type: string
+        default: 'world'  
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
   # This workflow contains a single job called "build"
@@ -34,3 +37,6 @@ jobs:
         run: |
           echo Add other actions to build,
           echo test, and deploy your project.
+
+      - name: Run a one-line script
+        run: echo "Hello, ${{ inputs.name }}"
